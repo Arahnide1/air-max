@@ -34,22 +34,6 @@ window.addEventListener('pageshow', syncFromBrief);
 syncFromBrief();
 switcher.hidden = false;
 
-brief.addEventListener('submit', (event) => {
-  event.preventDefault();
-
-  const fields = new FormData(brief);
-  const goal = fields.get('goal');
-  const project = fields.get('project').trim();
-  const subject = encodeURIComponent('Реклама в MAX — запрос медиаплана');
-  const body = encodeURIComponent(
-    `Здравствуйте! Хочу обсудить рекламный запуск в MAX.\n\nЦель: ${goal}\nСайт или канал: ${project || 'укажу позже'}\n\nО проекте и желаемом результате:\n`
-  );
-
-  document.querySelector('#mail-status').textContent =
-    'Письмо откроется в почтовом приложении. Можно также написать на sale@airws.ru.';
-  window.location.href = `mailto:sale@airws.ru?subject=${subject}&body=${body}`;
-});
-
 const motionButton = document.querySelector('.motion-toggle');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const page = document.documentElement;

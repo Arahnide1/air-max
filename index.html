@@ -11,7 +11,9 @@
   <title>Реклама в MAX для бизнеса · AiR</title>
   <link rel="icon" href="assets/air-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="lead-form.css">
+  <script src="main.js?v=lead-form" defer></script>
+  <script src="lead-form.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -177,24 +179,29 @@
   </section>
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap section-split">
-      <div><h2 id="contact-title">Обсудим ваш запуск в MAX</h2><p class="section-intro">Поделитесь ссылкой на сайт или канал и расскажите, какой результат вам нужен. Предложим формат и бюджет теста.</p></div>
-      <form id="brief" class="brief">
+      <div><h2 id="contact-title">Обсудим ваш запуск в MAX</h2><p class="section-intro">Оставьте контакты и укажите, что хотите продвигать. Предложим формат и бюджет теста.</p></div>
+      <form id="brief" class="brief lead-form" data-lead-form method="post">
+        <input type="hidden" name="source" value="main">
+        <label for="lead-name">Ваше имя</label>
+        <input id="lead-name" name="name" autocomplete="name" maxlength="100" required>
+        <label for="lead-phone">Телефон для связи</label>
+        <input id="lead-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" required>
         <label for="goal">Что продвигаем?</label>
         <select name="goal" id="goal"><option>Сайт или услугу</option><option>Канал в MAX</option><option>Сайт и канал</option></select>
-        <label for="project">Ссылка на сайт или канал</label>
-        <input type="url" name="project" id="project" placeholder="https://" aria-describedby="project-hint">
-        <small id="project-hint">Ссылку можно добавить позже в письме.</small>
-        <button class="button primary" type="submit">Подготовить письмо</button>
-        <p class="form-note">Откроется черновик письма на <a href="mailto:sale@airws.ru">sale@airws.ru</a>.</p>
-        <p class="form-note" id="mail-status" role="status"></p>
-        <noscript><p>Напишите нам напрямую на <a href="mailto:sale@airws.ru">sale@airws.ru</a>.</p></noscript>
+        <label for="project">Ссылка на сайт или канал <span>(необязательно)</span></label>
+        <input type="url" name="project" id="project" placeholder="https://" maxlength="500">
+        <label for="lead-message">Комментарий <span>(необязательно)</span></label>
+        <textarea id="lead-message" name="message" rows="3" maxlength="1500"></textarea>
+        <label class="lead-consent"><input type="checkbox" name="consent" value="yes" required><span>Согласен на обработку персональных данных для ответа на заявку. <a href="https://www.airws.ru/politika/">Политика конфиденциальности</a></span></label>
+        <button class="button primary lead-submit" type="submit" disabled>Отправить заявку</button>
+        <p class="lead-status" role="status">Приём заявок пока не подключён.</p>
       </form>
     </div>
   </section>
   </main>
   <footer class="footer"><div class="wrap footer-row">
     <a class="wordmark" href="#top" aria-label="AiR, начало страницы"><img src="assets/air-logo.svg" width="53" height="53" alt=""><span>Digital-агентство<br>полного цикла</span></a>
-    <a href="mailto:sale@airws.ru">sale@airws.ru</a>
+    <a href="#contact">Оставить заявку</a>
     <a href="tel:+78007756723">8 800 775-67-23</a>
     <a href="https://www.airws.ru/">Сайт агентства</a>
   </div></footer>
